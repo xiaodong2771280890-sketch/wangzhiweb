@@ -1,0 +1,55 @@
+# 网站文件清单 - 必须上传到Netlify的文件
+
+## 共11个HTML文件（必须全部上传）：
+
+1. **index.html** ← 最重要！网站首页
+2. notice.html
+3. news.html
+4. xsjl.html
+5. kyxw.html
+6. kjjg.html
+7. kypt.html
+8. xswyh.html
+9. lxfs.html
+10. article_notice1.html
+11. article_notice2.html
+
+---
+
+## 上传步骤（图文）：
+
+### 第1步：
+打开浏览器访问：
+**https://app.netlify.com/drop**
+
+### 第2步：
+在文件管理器中打开 `f:\桌面\网页` 文件夹
+
+### 第3步：
+**选中全部11个HTML文件**（按Ctrl+A全选，或按住Ctrl一个一个点）
+
+### 第4步：
+把选中的11个文件**一起拖到**Netlify的网页上
+
+### 第5步：
+等待10秒，自动生成网址！
+
+---
+
+## 成功标志：
+看到绿色的 "✓ Deploy complete" 或类似的成功提示
+
+## 获得的网址格式：
+```
+https://xxxxxx.netlify.app
+```
+
+---
+
+## 验证是否成功：
+在浏览器中打开获得的网址，能看到重庆科技大学科技处的首页就说明成功了！
+
+---
+
+## 如果还是不行：
+检查是否11个文件全部上传了，特别是 **index.html**

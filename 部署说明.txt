@@ -1,0 +1,34 @@
+# 网站部署说明
+
+## 方法一：Netlify（最简单，推荐）
+
+1. 打开浏览器访问：https://app.netlify.com/drop
+2. 将「网页」文件夹直接拖拽到网页上
+3. 等待几秒，自动生成网址
+4. 复制生成的网址即可分享
+
+## 方法二：Vercel
+
+1. 打开：https://vercel.com
+2. 使用 GitHub 账号登录
+3. 点击 "Add New" → "Project"
+4. 将「网页」文件夹拖拽上传
+5. 等待部署完成，获得网址
+
+## 方法三：直接分享文件夹
+
+将「网页」文件夹压缩成 zip，发送给其他人，解压后打开 index.html 即可本地查看。
+
+## 文件夹内容（共11个页面）
+
+- index.html      # 首页
+- notice.html     # 通知通告
+- news.html      # 新闻动态
+- xsjl.html      # 学术交流
+- kyxw.html      # 科技资讯
+- kjjg.html      # 成果发布
+- kypt.html      # 科研平台
+- xswyh.html     # 学术委员会
+- lxfs.html      # 联系我们
+- article_notice1.html  # 通知详情1
+- article_notice2.html  # 通知详情2

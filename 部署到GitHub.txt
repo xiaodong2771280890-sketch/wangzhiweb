@@ -1,0 +1,37 @@
+# 快速部署指南
+
+## 步骤1：创建GitHub仓库
+
+1. 打开 https://github.com
+2. 登录你的账号
+3. 点击右上角 "+" → "New repository"
+4. 仓库名填：`my-website`
+5. 选择 "Public"
+6. 点击 "Create repository"
+
+## 步骤2：上传文件
+
+1. 在新建的仓库页面，点击 "uploading an existing file"
+2. 把 `f:\桌面\网页` 文件夹里的 **所有文件** 拖进去
+3. 点击 "Commit changes"
+
+## 步骤3：开启网站
+
+1. 在仓库页面点击 "Settings"
+2. 滚动到 "GitHub Pages" 部分
+3. Source 选择 "Deploy from a branch"
+4. Branch 选择 "main"
+5. 点击 "Save"
+
+## 步骤4：获得网址
+
+等待1-2分钟，刷新页面，GitHub Pages 下面会显示你的网站网址，格式如：
+```
+https://你的用户名.github.io/my-website/
+```
+
+---
+
+**这是完全免费的，而且网址永久有效！**
+
+完成以上步骤后，告诉我你的 GitHub 用户名和仓库名，我可以帮你确认是否成功。

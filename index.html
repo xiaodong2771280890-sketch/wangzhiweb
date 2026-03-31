@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重庆科技大学-科技处（产学研办公室、期刊社）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif; background-color: #f5f5f5; color: #333; line-height: 1.6; }
+        a { color: #333; text-decoration: none; }
+        a:hover { color: #1a5276; }
+        .header { background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%); color: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-top { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .logo { width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #1a5276; font-size: 12px; text-align: center; line-height: 1.3; }
+        .school-name { font-size: 22px; font-weight: bold; }
+        .dept-name { font-size: 14px; opacity: 0.9; }
+        .visitor-count { text-align: right; font-size: 13px; }
+        .visitor-count .number { font-size: 26px; font-weight: bold; color: #f39c12; }
+        .nav-wrapper { background: #1a5276; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .nav-row { display: flex; flex-wrap: wrap; }
+        .nav-item { position: relative; }
+        .nav-item > a { display: block; padding: 12px 18px; color: white; text-decoration: none; font-size: 15px; white-space: nowrap; transition: background 0.3s; }
+        .nav-item > a:hover { background: rgba(255,255,255,0.15); }
+        .nav-item.active > a { background: rgba(255,255,255,0.2); }
+        .dropdown { display: none; position: absolute; top: 100%; left: 0; background: white; min-width: 200px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-radius: 0 0 4px 4px; z-index: 1000; }
+        .nav-item:hover .dropdown { display: block; }
+        .dropdown a { display: block; padding: 10px 18px; color: #333; font-size: 14px; border-bottom: 1px solid #eee; transition: background 0.3s, color 0.3s; }
+        .dropdown a:last-child { border-bottom: none; }
+        .dropdown a:hover { background: #1a5276; color: white; }
+        .banner { background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #1abc9c 100%); height: 300px; display: flex; align-items: center; justify-content: center; color: white; text-align: center; position: relative; overflow: hidden; }
+        .banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%); }
+        .banner-content { position: relative; z-index: 1; }
+        .banner h1 { font-size: 36px; margin-bottom: 12px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); letter-spacing: 3px; }
+        .banner p { font-size: 18px; opacity: 0.95; letter-spacing: 1px; }
+        .main-container { max-width: 1200px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: 260px 1fr 260px; gap: 25px; }
+        .sidebar { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; height: fit-content; }
+        .sidebar-title { background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%); color: white; padding: 12px 18px; font-size: 15px; font-weight: bold; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { border-bottom: 1px solid #eee; }
+        .sidebar-menu li:last-child { border-bottom: none; }
+        .sidebar-menu a { display: block; padding: 11px 18px; color: #333; font-size: 14px; transition: all 0.3s; }
+        .sidebar-menu a:hover { background: #1a5276; color: white; padding-left: 25px; }
+        .sidebar-menu li.active > a { background: #1a5276; color: white; }
+        .content { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; height: fit-content; }
+        .content-header { border-bottom: 2px solid #1a5276; padding: 14px 20px; }
+        .content-header h2 { font-size: 17px; color: #1a5276; }
+        .content-body { padding: 18px 22px; }
+        .news-list { list-style: none; }
+        .news-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #eee; transition: background 0.3s; }
+        .news-item:last-child { border-bottom: none; }
+        .news-item:hover { background: #f8f9fa; }
+        .news-title { flex: 1; color: #333; font-size: 14px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .news-title:hover { color: #2980b9; }
+        .news-date { color: #999; font-size: 12px; margin-left: 12px; white-space: nowrap; flex-shrink: 0; padding-top: 2px; }
+        .section-block { margin-bottom: 20px; }
+        .section-block:last-child { margin-bottom: 0; }
+        .section-title-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1a5276; padding-bottom: 8px; margin-bottom: 12px; }
+        .section-title-bar h3 { font-size: 16px; color: #1a5276; }
+        .section-title-bar a { font-size: 12px; color: #666; }
+        .section-title-bar a:hover { color: #1a5276; }
+        .quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .quick-link-item { display: flex; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 5px; color: #333; font-size: 12px; transition: all 0.3s; text-decoration: none; }
+        .quick-link-item:hover { background: #1a5276; color: white; }
+        .quick-link-item span { margin-left: 6px; }
+        .card-mini { background: #f8f9fa; border-radius: 5px; padding: 15px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+        .card-mini:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .card-mini h4 { color: #1a5276; margin-bottom: 6px; font-size: 14px; }
+        .card-mini p { color: #666; font-size: 12px; }
+        .info-list { list-style: none; }
+        .info-list li { padding: 7px 0; border-bottom: 1px solid #eee; font-size: 13px; }
+        .info-list li:last-child { border-bottom: none; }
+        .info-list strong { color: #1a5276; margin-right: 6px; }
+        .footer { background: #1a5276; color: white; padding: 30px 0 18px; margin-top: 35px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .footer-section h4 { font-size: 15px; margin-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 7px; }
+        .footer-section p { margin-bottom: 5px; font-size: 12px; opacity: 0.9; }
+        .footer-section a { color: white; opacity: 0.9; text-decoration: none; }
+        .footer-section a:hover { opacity: 1; text-decoration: underline; }
+        .footer-bottom { text-align: center; padding-top: 18px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 12px; opacity: 0.85; }
+        .three-col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        @media (max-width: 1000px) { .main-container { grid-template-columns: 1fr; } .three-col-grid { grid-template-columns: repeat(3, 1fr); } .footer-content { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .header-top { flex-direction: column; text-align: center; gap: 10px; } .visitor-count { text-align: center; } .banner { height: 200px; } .banner h1 { font-size: 24px; } .three-col-grid { grid-template-columns: 1fr; } .footer-content { grid-template-columns: 1fr; } .quick-links { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="logo-section">
+                <div class="logo">CQUST<br>重科</div>
+                <div>
+                    <div class="school-name">重庆科技大学</div>
+                    <div class="dept-name">科技处（产学研办公室、期刊社）</div>
+                </div>
+            </div>
+            <div class="visitor-count">被访问<br><span class="number">661,198</span> 次</div>
+        </div>
+    </header>
+
+    <div class="nav-wrapper">
+        <div class="nav-container">
+            <div class="nav-row">
+                <div class="nav-item active"><a href="index.html">首页</a></div>
+                <div class="nav-item"><a href="notice.html">通知通告</a></div>
+                <div class="nav-item"><a href="news.html">新闻动态</a></div>
+                <div class="nav-item"><a href="xsjl.html">学术交流</a></div>
+                <div class="nav-item"><a href="kyxw.html">科技资讯</a></div>
+                <div class="nav-item"><a href="kjjg.html">成果发布</a></div>
+                <div class="nav-item"><a href="kypt.html">科研平台</a></div>
+                <div class="nav-item"><a href="xswyh.html">学术委员会</a></div>
+                <div class="nav-item"><a href="lxfs.html">联系我们</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-content">
+            <h1>重庆科技大学科技处</h1>
+            <p>产学研办公室 · 期刊社</p>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="sidebar-title">栏目导航</div>
+            <ul class="sidebar-menu">
+                <li><a href="notice.html">通知通告</a></li>
+                <li><a href="news.html">新闻动态</a></li>
+                <li><a href="xsjl.html">学术交流</a></li>
+                <li><a href="kyxw.html">科技资讯</a></li>
+                <li><a href="kjjg.html">成果发布</a></li>
+            </ul>
+
+            <div class="sidebar-title" style="margin-top: 15px;">部门概况</div>
+            <ul class="sidebar-menu">
+                <li><a href="kypt.html">科研平台</a></li>
+                <li><a href="xswyh.html">学术委员会</a></li>
+                <li><a href="lxfs.html">联系方式</a></li>
+            </ul>
+
+            <div class="sidebar-title" style="margin-top: 15px;">快速链接</div>
+            <ul class="sidebar-menu">
+                <li><a href="http://www.cqust.edu.cn" target="_blank">重庆科技大学</a></li>
+                <li><a href="kypt.html">科研平台</a></li>
+                <li><a href="kjjg.html">成果发布</a></li>
+            </ul>
+        </aside>
+
+        <div class="content">
+            <div class="content-body">
+                <div class="section-block">
+                    <div class="section-title-bar">
+                        <h3>通知通告</h3>
+                        <a href="notice.html">更多 +</a>
+                    </div>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <a href="article_notice1.html" class="news-title">关于征集2026年度科技创新和产业创新融合发展专项调研课题选题的通知</a>
+                            <span class="news-date">2025-12-09</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="article_notice2.html" class="news-title">关于科技处专技人员考核招聘成绩的公示</a>
+                            <span class="news-date">2025-07-15</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="notice.html" class="news-title">关于开展2024年度科研项目结题工作的通知</a>
+                            <span class="news-date">2025-03-10</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="notice.html" class="news-title">2024年度国家自然科学基金委员会与捷克科学基金会合作研究项目指南</a>
+                            <span class="news-date">2025-03-05</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-title-bar">
+                        <h3>新闻动态</h3>
+                        <a href="news.html">更多 +</a>
+                    </div>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <a href="news.html" class="news-title">川庆钻探特色技术缩短页岩气钻井周期50%</a>
+                            <span class="news-date">2025-03-20</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="news.html" class="news-title">工程院自主研发封隔分级注水泥工艺填补国内空白</a>
+                            <span class="news-date">2025-03-18</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="news.html" class="news-title">中国海洋石油有限公司深圳分公司新技术"遥控"安全</a>
+                            <span class="news-date">2025-03-15</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="news.html" class="news-title">攀钢集团副总经理杨秀亮一行来校交流</a>
+                            <span class="news-date">2025-03-05</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-title-bar">
+                        <h3>学术交流</h3>
+                        <a href="xsjl.html">更多 +</a>
+                    </div>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <a href="xsjl.html" class="news-title">我校教师应邀参加中国振动工程学会动态测试专业委员会会议并作报告</a>
+                            <span class="news-date">2025-11-21</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="xsjl.html" class="news-title">中国科学院曹昌燕教授做客我校知行大讲堂为师生作学术报告</a>
+                            <span class="news-date">2025-11-15</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="xsjl.html" class="news-title">智慧大讲堂——多任务智能优化(Multi-Task Optimization)</a>
+                            <span class="news-date">2025-12-01</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="sidebar-title">快速链接</div>
+            <div class="quick-links">
+                <a href="http://www.cqust.edu.cn" class="quick-link-item" target="_blank"><span>重庆科技大学</span></a>
+                <a href="kypt.html" class="quick-link-item"><span>科研平台</span></a>
+                <a href="kjjg.html" class="quick-link-item"><span>成果发布</span></a>
+                <a href="lxfs.html" class="quick-link-item"><span>联系我们</span></a>
+            </div>
+
+            <div class="sidebar-title" style="margin-top: 15px;">学术委员会</div>
+            <div class="three-col-grid" style="grid-template-columns: 1fr;">
+                <div class="card-mini">
+                    <h4>主任</h4>
+                    <p>李长明</p>
+                </div>
+                <div class="card-mini">
+                    <h4>副主任</h4>
+                    <p>南策文、成会明</p>
+                </div>
+                <div class="card-mini">
+                    <h4>顾问</h4>
+                    <p>都有为</p>
+                </div>
+            </div>
+
+            <div class="sidebar-title" style="margin-top: 15px;">联系方式</div>
+            <ul class="info-list" style="padding: 0 15px;">
+                <li><strong>电话：</strong>023-65023198</li>
+                <li><strong>邮箱：</strong>95420243@qq.com</li>
+                <li><strong>地址：</strong>大学城东路20号</li>
+            </ul>
+        </aside>
+    </div>
+
+    <section class="main-container" style="display: grid; grid-template-columns: 1fr;">
+        <div class="content">
+            <div class="content-body">
+                <div class="section-block">
+                    <div class="section-title-bar">
+                        <h3>科研平台</h3>
+                        <a href="kypt.html">更多 +</a>
+                    </div>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <a href="kypt.html" class="news-title">国家油气地球物理勘探技术创新中心</a>
+                            <span class="news-date">国家级</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="kypt.html" class="news-title">复杂油气田勘探开发重庆市重点实验室</a>
+                            <span class="news-date">市级</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="kypt.html" class="news-title">非常规油气绿色高效开发重庆市重点实验室</a>
+                            <span class="news-date">市级</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-title-bar">
+                        <h3>成果发布</h3>
+                        <a href="kjjg.html">更多 +</a>
+                    </div>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <a href="kjjg.html" class="news-title">我校15项科技成果荣获2024年度重庆市科学技术奖</a>
+                            <span class="news-date">2025-09-17</span>
+                        </li>
+                        <li class="news-item">
+                            <a href="kjjg.html" class="news-title">我校与重庆九燃能源有限公司举行战略合作协议签订暨公司捐赠仪式</a>
+                            <span class="news-date">2025-07-03</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <p>重庆科技大学科技处负责学校科学研究、产学研合作、期刊管理等工作。</p>
+            </div>
+            <div class="footer-section">
+                <h4>快速链接</h4>
+                <p><a href="http://www.cqust.edu.cn" target="_blank">重庆科技大学</a></p>
+                <p><a href="kypt.html">科研平台</a></p>
+                <p><a href="kjjg.html">成果发布</a></p>
+                <p><a href="lxfs.html">联系我们</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>政策法规</h4>
+                <p><a href="http://www.most.gov.cn" target="_blank">科学技术部</a></p>
+                <p><a href="http://www.moe.gov.cn" target="_blank">教育部</a></p>
+                <p><a href="http://www.nsfc.gov.cn" target="_blank">自然基金</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>联系方式</h4>
+                <p>邮箱：95420243@qq.com</p>
+                <p>电话：023-65023198</p>
+                <p>地址：重庆高新区大学城东路20号</p>
+                <p>邮编：401331</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright 2016 重庆科技大学科技处（产学研办公室、期刊社） 版权所有</p>
+        </div>
+    </footer>
+</body>
+</html>

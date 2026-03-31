@@ -1,0 +1,56 @@
+# 一键部署指南
+
+## 方式1：使用 Vercel（推荐，国内可用）
+
+### 步骤：
+1. 打开链接：https://vercel.com/new
+2. 点击 "Import Project" 或 "Add New" → "Project"
+3. 选择 "Deploy from GitHub" 或直接拖拽上传
+4. 如果需要，点击 "Skip to create a project"
+5. 把 `网页` 文件夹里的所有文件拖进去
+6. 等待约30秒，自动部署完成
+7. 获得网址（如：https://your-project.vercel.app）
+
+---
+
+## 方式2：使用 Netlify
+
+1. 打开：https://app.netlify.com/drop
+2. 直接把 `网页` 文件夹里的 **所有文件** 拖进去
+3. 等5秒，获得网址
+
+---
+
+## 方式3：使用 GitHub Pages（永久免费）
+
+1. 打开 https://github.com 并登录
+2. 点击右上角 "+" → "New repository"
+3. 仓库名填 `my-website`，点击 "Create"
+4. 在仓库页面，点击 "uploading an existing file"
+5. 把 `网页` 文件夹里的 **所有文件** 拖进去
+6. 点击 "Commit changes"
+7. 点击仓库 "Settings" → 滚动到 "GitHub Pages"
+8. Source 选择 "main"，点击 "Save"
+9. 等待1分钟，获得网址
+
+---
+
+## 文件夹里需要上传的文件（11个）：
+
+- index.html
+- notice.html
+- news.html
+- xsjl.html
+- kyxw.html
+- kjjg.html
+- kypt.html
+- xswyh.html
+- lxfs.html
+- article_notice1.html
+- article_notice2.html
+
+（不需要上传 .txt 和 .zip 文件）
+
+---
+
+**推荐使用 Vercel 或 Netlify，1分钟即可完成！**
